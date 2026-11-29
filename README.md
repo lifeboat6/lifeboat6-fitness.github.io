@@ -66,7 +66,7 @@ Files: `index.html`, `style.css`, `app.js`, `program.js`, `career.js`, `startup.
 
 1. Export a JSON backup from your existing app before uploading this update.
 2. Extract the ZIP and upload every file plus the entire `avatars` folder into the SAME GitHub repository root. Replace matching files. Do not upload the ZIP itself or nest everything in an additional folder.
-3. Keep the same GitHub Pages URL. Wait for deployment, open it online, close and reopen the Home Screen app or reload until you see the **Operator** tab. Settings now shows version 3.0.0.
+3. Keep the same GitHub Pages URL. Wait for deployment, open it online, close and reopen the Home Screen app or reload until you see the **Operator** tab. Settings now shows version 3.1.0.
 4. Existing full-program logs, dates, maxes and drafts are retained through the same storage key. A backup from the separate Retro build also retains its career preferences and debriefs; missing full-program dates are created from the existing start date. Import replaces current data, so choose the backup with the workout history you intend to retain; it does not combine two independent histories.
 5. Do not clear website data to update. All ten avatars and the career script are included in the offline cache.
 
@@ -82,3 +82,8 @@ Files: `index.html`, `style.css`, `app.js`, `program.js`, `career.js`, `startup.
 - Historical edits recalculate XP, ranks and unlock eligibility. The earlier full-program app's simple 100-XP-per-session placeholder is replaced by this system, so its displayed rank may change. Existing Retro career settings remain compatible; actual results determine the recalculated rank.
 
 Merge validation: all 182 calendar days retained; credits checked across Base, Armor, both Operator blocks, deload and Breacher; partial/modified/skipped credit, XP cap, old backup migration and cosmetic preferences tested. Browser checks confirmed all ten avatar images load, the Operator screen and Vertex workouts render, and execution-status controls save. Offline asset coverage was checked; physical iPhone/offline/locked-screen operation remains unverified.
+
+## Animated operators — version 3.1.0
+The Today and Operator profile portraits now breathe and sway gently. Rank effects evolve from a quiet Civilian halo to trained green, advanced cyan and elite gold glows with drifting sparks. Career ladder thumbnails remain still. Promotions reveal the new avatar with a single expanding ring and entrance animation, followed by idle motion. These effects animate the original PNG artwork rather than individual body parts.
+
+Animations pause while the page is hidden. iPhone Reduce Motion (Settings → Accessibility → Motion) disables movement and leaves a static rank glow. No additional XP or training changes are introduced. Upload all extracted files to the same GitHub Pages repository; the offline cache version is updated. Refresh online after deployment and confirm Settings shows 3.1.0. Export your backup first; do not clear website data.
