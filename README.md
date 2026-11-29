@@ -1,4 +1,4 @@
-# Operational Athlete 2.0
+# Operational Athlete 3.0 — Full Program + Retro Special Ops
 
 An offline-first, iPhone-friendly workout tracker. This is a progressive web app (PWA), not a signed native iOS app. No build step or JavaScript dependencies are required.
 
@@ -19,7 +19,7 @@ An offline-first, iPhone-friendly workout tracker. This is a progressive web app
 - Rest countdowns that follow you between screens, with pause/resume and best-effort sound/vibration. Strength rests are 2–5 minutes or longer, SE rests 60–90 seconds between movements and 2–5 minutes between circuits, power rests 3–5 minutes or longer, primer recovery 5–7 minutes.
 - Calculated loads rounded to 2.5 lb, a 1RM calculator, weighted pull-up calculations and explicit block progression controls. Weighted pull-up programming max includes bodyweight; entered set loads are added weight. Graph estimates for weighted pull-ups include bodyweight at logging.
 - Weekly adherence, phase completion, rescheduling, pause/resume, extra custom sessions and editable conditioning instructions.
-- Retro avatar milestone names and palette changes, with 100 XP per completed training session and a rank every 15 sessions. These are cosmetic milestones, not fitness qualifications.
+- All ten supplied Retro Special Ops avatar images; XP plus qualifying-week promotions; unlockable themes, profile titles and insignia; achievement badges; weekly debriefs, streaks, motivational messages, promotion animations and Veteran legacy tiers.
 - Local data storage, JSON export/import and migration of existing v1 Base Building logs.
 
 ## Schedule and interpretation
@@ -41,7 +41,7 @@ The remaining incomplete conditioning entries—Trail Run, Afterburner, HIC 37 a
 
 Peak sessions offer PEAK, AMSAP and AMRAP. The first set is 1×3 at 85%; record extra sets in Results. To skip peaking, use a custom session for the previous week-3 cluster as described on the peak screen. Extra sets recorded only in text are not graphed.
 
-Only one heavy primer set is prescribed per Breacher pairing, followed by its power sets. Stop power work when speed drops. The app permits a partial workout after explicit confirmation and labels it in History. Completed partial sessions count toward attendance and avatar milestones; they do not prove that every prescribed rep was completed. Progression requires your explicit confirmation that the lift's prescribed block reps were completed.
+Only one heavy primer set is prescribed per Breacher pairing, followed by its power sets. Stop power work when speed drops. The app permits a partial workout after explicit confirmation and labels it in History. Completed partial sessions count toward attendance and earn half career credit when work was actually recorded; they do not prove that every prescribed rep was completed. Progression requires your explicit confirmation that the lift's prescribed block reps were completed.
 
 Programming maxes remain separate from estimated records and peak PRs. Increase each deliberately after a successful block; hold the same max when reps are incomplete. The progression panel does not automatically infer readiness from attendance. Changing a max recalculates displayed targets, while recorded actuals stay saved.
 
@@ -59,4 +59,26 @@ Programming maxes remain separate from estimated records and peak PRs. Increase 
 
 Tested JavaScript syntax, 182 unique calendar days, phase session counts, peak/deload placement, barbell and weighted pull-up calculations, rendering of all session types, and old-backup date migration. Browser smoke checks covered navigation, weight/rep entry, timer display, workout completion and strength chart rendering. Physical iPhone installation, locked-screen audio and offline behavior still require device verification.
 
-Files: `index.html`, `style.css`, `app.js`, `program.js`, `startup.js`, `sw.js`, `manifest.webmanifest`, and icons. No install/build command. Serve the directory over HTTPS (localhost works for development). Update the cache name in `sw.js` when changing assets. The app has no external runtime dependencies.
+Files: `index.html`, `style.css`, `app.js`, `program.js`, `career.js`, `startup.js`, `avatars/`, `sw.js`, `manifest.webmanifest`, and icons. No install/build command. Serve the directory over HTTPS (localhost works for development). Update the cache name in `sw.js` when changing assets. The app has no external runtime dependencies.
+
+
+## Upgrading your GitHub Pages app
+
+1. Export a JSON backup from your existing app before uploading this update.
+2. Extract the ZIP and upload every file plus the entire `avatars` folder into the SAME GitHub repository root. Replace matching files. Do not upload the ZIP itself or nest everything in an additional folder.
+3. Keep the same GitHub Pages URL. Wait for deployment, open it online, close and reopen the Home Screen app or reload until you see the **Operator** tab. Settings now shows version 3.0.0.
+4. Existing full-program logs, dates, maxes and drafts are retained through the same storage key. A backup from the separate Retro build also retains its career preferences and debriefs; missing full-program dates are created from the existing start date. Import replaces current data, so choose the backup with the workout history you intend to retain; it does not combine two independent histories.
+5. Do not clear website data to update. All ten avatars and the career script are included in the offline cache.
+
+## Career rules carried over from the supplied Retro build
+
+- Up to 600 XP for scheduled adherence each Monday–Sunday week; +100 for a qualifying week; +50 for following recovery; +50 for a completed weekly debrief. Maximum 800 XP/week.
+- Qualifying weeks require at least 80% weighted adherence and participation in strength and aerobic work, plus every other prescribed category. The week must be finished (or all its scheduled sessions resolved).
+- Strength, power and testing count as strength; conditioning and easy aerobic sessions count as aerobic. Testing-only weeks and the final conditioning-only Vertex week can earn XP but cannot qualify under that rule. Do not add unnecessary sessions just to earn rewards.
+- Full actual reps earn full credit; some actual work earns half. A completed appropriate modified prescription can earn full credit when explicitly selected. Strength credit uses minimum prescribed sets, not optional extra sets, and snapshots target reps for newly completed logs. Testing requires written results. Timed conditioning uses actual duration; untimed conditioning uses recorded duration/results.
+- Unscheduled extras have no career XP. Custom sessions can be marked planned and assigned strength, aerobic or mobility categories when scheduled on or before the workout date.
+- The original ten rank thresholds are unchanged: Civilian through Veteran, ending at 28,600 XP and 52 qualifying weeks. One Activation cycle does not unlock everything. Continue with planned custom sessions after Vertex; resetting deletes history and career progress.
+- Themes and titles are selected from unlocked options in Operator → Armory. Achievements and insignia are displayed on the profile. Weekly debriefs record recovery and your review. Veteran legacy tiers continue through Bronze, Silver, Gold, Onyx and Legendary.
+- Historical edits recalculate XP, ranks and unlock eligibility. The earlier full-program app's simple 100-XP-per-session placeholder is replaced by this system, so its displayed rank may change. Existing Retro career settings remain compatible; actual results determine the recalculated rank.
+
+Merge validation: all 182 calendar days retained; credits checked across Base, Armor, both Operator blocks, deload and Breacher; partial/modified/skipped credit, XP cap, old backup migration and cosmetic preferences tested. Browser checks confirmed all ten avatar images load, the Operator screen and Vertex workouts render, and execution-status controls save. Offline asset coverage was checked; physical iPhone/offline/locked-screen operation remains unverified.
