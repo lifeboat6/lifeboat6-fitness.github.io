@@ -89,3 +89,8 @@ Selected effects: breathing A (4.2-second cycle, 3.5% vertical expansion, no swa
 Operator includes a Preview promotion animation button. This shows the next rank's artwork without awarding XP, changing your rank, unlocking cosmetics, or consuming your next promotion notification.
 
 Animations pause when hidden and honor iPhone Reduce Motion. Export a backup, replace all extracted files in the same GitHub repository, and confirm Settings shows 3.2.0 after deployment and online refresh. Do not clear website data. Progression regression tests pass; browser/iPhone visual verification remains pending.
+
+## Workout flow — 3.3.0
+Start workout begins a separate elapsed-time clock. Pause/resume excludes breaks you explicitly pause; ordinary rests remain included. Only one workout clock runs at a time. Save & exit pauses it. Timestamp-based timing survives refresh and backgrounding; no background process is required. Reviewing a log does not start a clock. Existing drafts start at zero rather than counting days since they were opened.
+
+Completing a workout saves the measured time, fills blank duration from the clock, and preserves manually entered actual minutes. The animated after-action report shows recorded totals, actual career XP difference (including weekly bonuses), updated rank/progress and newly earned badges, titles, themes and insignia. Re-saving unchanged logs awards no duplicate XP. A promotion follows the summary when earned. Reduced Motion disables entrance animations.
